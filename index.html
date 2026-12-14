@@ -115,6 +115,17 @@ figcaption{font-size:15px;color:var(--ink-soft);margin-top:12px}
 .col-grid figcaption{color:#c9d2c9}
 .list{list-style:none;margin-top:28px;font-size:17px}
 .list li{padding:8px 0}
+.prezzi{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,40px);padding:var(--gap) var(--m) 0;align-items:start}
+.prezzi h2{grid-column:1/6;font-size:clamp(48px,7.5vw,120px)}
+.prezzi>div{grid-column:6/13}
+.prezzi table{width:100%;border-collapse:collapse;font-size:clamp(17px,1.6vw,22px);font-variant-numeric:tabular-nums}
+.prezzi caption{text-align:left;color:var(--ink-soft);font-size:16px;padding-bottom:12px}
+.prezzi th,.prezzi td{text-align:left;padding:14px 0;border-bottom:1px solid #d3d3ca}
+.prezzi td{text-align:right}.prezzi thead th:not(:first-child){text-align:right}
+.prezzi thead th{font-size:15px;color:var(--ink-soft);font-weight:500}
+.prezzi .notes{list-style:none;margin-top:28px;font-size:17px}
+.prezzi .notes li{padding:6px 0}
+@media (max-width:860px){.prezzi h2,.prezzi>div{grid-column:1/-1}}
 @media (max-width:860px){.col-grid h2,.col-grid .txt,.col-grid .a,.col-grid .b{grid-column:1/-1}.col-grid .b{margin-top:0}}
 
 .aria{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
@@ -165,6 +176,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
 <nav class="nav" aria-label="Principale">
   <a class="brand" href="#top">Bell'Aria</a>
   <a class="l" href="#camere">Camere</a>
+  <a class="l" href="#prezzi">Prezzi</a>
   <a class="l" href="#colazione">Colazione</a>
   <a class="l" href="#dintorni">Dintorni</a>
   <a class="btn" href="#prenota">Contatti</a>
@@ -180,12 +192,12 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
 
       <div class="beat on" data-at="0">
         <h1>Bell'Aria, Desulo</h1>
-        <p>Bed and breakfast nel cuore del Gennargentu: tre camere con balcone sui monti e la colazione di Gisella.</p>
+        <p>Bed and breakfast nel cuore del Gennargentu: tre camere con bagno privato e la colazione di Gisella.</p>
         <a class="btn" href="#prenota">Chiedi disponibilità</a>
       </div>
-      <div class="beat" data-at=".33"><h2>Il bosco dal balcone</h2><p>La vista dalla casa: i monti della Barbagia, castagni e lecci.</p></div>
+      <div class="beat" data-at=".33"><h2>Il balcone sul paese</h2><p>Dà sulla via principale di Desulo, con i monti della Barbagia tutto intorno.</p></div>
       <div class="beat" data-at=".62"><h2>Camere luminose</h2><p>Qui l'aria è fresca anche ad agosto, e di notte si dorme con la finestra aperta.</p></div>
-      <div class="beat" data-at=".88"><h2>Benvenuti a casa</h2><p>Via Cagliari 42, a due passi dal centro del paese.</p></div>
+      <div class="beat" data-at=".88"><h2>Benvenuti a casa</h2><p>Via Cagliari 42, al secondo piano, a due passi dal centro del paese.</p></div>
     </div>
   </div>
 
@@ -200,39 +212,59 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
   <section class="camere" id="camere">
     <div class="head">
       <h2 class="rv">Tre camere</h2>
-      <p class="rv">Tutte con bagno privato, aria condizionata, TV, scrivania e Wi-Fi gratuito. Le camere guardano i monti o il paese.</p>
+      <p class="rv">Due matrimoniali e una con due letti singoli, ciascuna con bagno privato e Wi-Fi. La casa è al secondo piano, senza ascensore. Su richiesta, culla da campeggio per bambini fino a 2 anni.</p>
     </div>
     </section>
   <div class="hscroll" id="hscroll" aria-label="Le camere">
     <div class="hpin">
       <div class="track" id="track">
         <article class="room"><img src="img/camera-balcone.jpg" srcset="img/camera-balcone-m.jpg 900w, img/camera-balcone.jpg 1920w" sizes="(max-width:760px) 100vw, 80vw" decoding="async" alt="Camera matrimoniale con porta finestra sul balcone e vista sul bosco">
-          <div class="txt"><h3>Matrimoniale con balcone</h3><p>Letto queen, porta finestra sul balcone e il bosco davanti. La più chiesta dalle coppie.</p><p class="price">Da 80 € a notte, colazione inclusa</p></div></article>
+          <div class="txt"><h3>Matrimoniale grande</h3><p>La camera più grande, con porta finestra sul balcone che dà sulla via principale. Bagno privato, letto aggiuntivo su richiesta.</p><p class="price">70&nbsp;€ a notte in due, 50&nbsp;€ da soli, colazione inclusa</p></div></article>
         <article class="room"><img src="img/camera-scrivania.jpg" srcset="img/camera-scrivania-m.jpg 900w, img/camera-scrivania.jpg 1920w" sizes="(max-width:760px) 100vw, 80vw" decoding="async" alt="Camera matrimoniale con scrivania e sedia">
-          <div class="txt"><h3>Matrimoniale grande</h3><p>Letto queen, scrivania per lavorare, spazio per le valigie di una settimana.</p><p class="price">Da 75 € a notte, colazione inclusa</p></div></article>
+          <div class="txt"><h3>Matrimoniale</h3><p>Letto matrimoniale, scrivania e bagno privato. Letto aggiuntivo su richiesta.</p><p class="price">70&nbsp;€ a notte in due, 50&nbsp;€ da soli, colazione inclusa</p></div></article>
         <article class="room"><img src="img/bagno.jpg" srcset="img/bagno-m.jpg 900w, img/bagno.jpg 1920w" sizes="(max-width:760px) 100vw, 80vw" decoding="async" alt="Bagno privato con lavabo e specchio">
-          <div class="txt"><h3>Doppia con due letti</h3><p>Due letti singoli e bagno con doccia: per amici, escursionisti, chi viaggia in due.</p><p class="price">Da 70 € a notte, colazione inclusa</p></div></article>
+          <div class="txt"><h3>Camera con due letti</h3><p>Due letti singoli e bagno privato con doccia: per amici, escursionisti, chi viaggia in due.</p><p class="price">70&nbsp;€ a notte in due, 50&nbsp;€ da soli, colazione inclusa</p></div></article>
         <article class="room"><img src="img/vista-strada.jpg" srcset="img/vista-strada-m.jpg 900w, img/vista-strada.jpg 1920w" sizes="(max-width:760px) 100vw, 80vw" decoding="async" alt="La vista dal balcone sulla via e sui monti">
-          <div class="txt"><h3>E fuori, i monti</h3><p>Ogni camera ha il balcone: la mattina il sole arriva prima sulle cime, poi sul paese.</p></div></article>
+          <div class="txt"><h3>Il balcone sulla via</h3><p>Dalla camera grande e dalla cucina si esce sul balcone, sulla via principale del paese.</p></div></article>
       </div>
       <span class="counter" id="counter" aria-hidden="true">1 / 4</span>
     </div>
   </div>
 
+  <section class="prezzi" id="prezzi">
+    <h2 class="rv">Prezzi 2026</h2>
+    <div class="rv">
+      <table>
+        <caption>Prenotazione diretta, a camera, colazione inclusa</caption>
+        <thead><tr><th scope="col">Soggiorno</th><th scope="col">1 persona</th><th scope="col">2 persone</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 notte</th><td>50&nbsp;€</td><td>70&nbsp;€</td></tr>
+          <tr><th scope="row">2 notti</th><td>100&nbsp;€</td><td>120&nbsp;€</td></tr>
+          <tr><th scope="row">3 notti</th><td>150&nbsp;€</td><td>180&nbsp;€</td></tr>
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li>Dalla quarta notte, ogni notte in più costa il 30% del totale delle prime tre.</li>
+        <li>Letto aggiuntivo nelle due matrimoniali: 20&nbsp;€ a notte.</li>
+        <li>Cancellazione gratuita fino a due giorni prima dell'arrivo.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="colazione" id="colazione">
     <div class="col-grid">
       <h2 class="rv">La colazione la prepara Gisella</h2>
       <div class="txt rv">
-        <p>Dolci freschi, caffè, prodotti del territorio. Colazione continentale e italiana, anche senza glutine su richiesta.</p>
-        <p>E se volete cucinare, c'è una cucina comune attrezzata, con due tavoli.</p>
+        <p>Dolce o salata, è compresa nel prezzo e la trovate la mattina sul tavolino della vostra camera.</p>
+        <p>C'è anche una cucina in comune, per piccoli pasti veloci, meglio se tra ospiti dello stesso gruppo.</p>
         <ul class="list">
           <li>Check-in dalle 16:00</li>
-          <li>Check-out entro le 11:00</li>
+          <li>Check-out entro le 10:00</li>
           <li>Parcheggio gratuito davanti alla porta</li>
-          <li>Terrazza e Wi-Fi in tutta la casa</li>
+          <li>Wi-Fi in tutta la casa</li>
         </ul>
       </div>
-      <figure class="a rv"><img src="img/cucina.jpg" srcset="img/cucina-m.jpg 900w, img/cucina.jpg 1920w" sizes="(max-width:760px) 100vw, 80vw" decoding="async" alt="Cucina comune con due tavoli e sedie" loading="lazy"></figure>
+      <figure class="a rv"><img src="img/cucina.jpg" srcset="img/cucina-m.jpg 900w, img/cucina.jpg 1920w" sizes="(max-width:760px) 100vw, 80vw" decoding="async" alt="La cucina in comune" loading="lazy"></figure>
       <figure class="b rv"><img src="img/ingresso.jpg" srcset="img/ingresso-m.jpg 900w, img/ingresso.jpg 1920w" sizes="(max-width:760px) 100vw, 80vw" decoding="async" alt="Ingresso della casa con portone in legno e cancello" loading="lazy"><figcaption>L'ingresso, in Via Cagliari 42.</figcaption></figure>
     </div>
   </section>
@@ -281,7 +313,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;m
         <p class="rv">Per sapere se c'è una camera libera, per un consiglio sui sentieri o sull'orario di arrivo.</p>
         <dl class="contacts rv">
           <dt>Indirizzo</dt><dd><a href="https://maps.google.com/?q=Via+Cagliari+42+Desulo" target="_blank" rel="noopener">Via Cagliari 42, 08032 Desulo (NU)</a></dd>
-          <dt>Telefono</dt><dd><a href="tel:+393425728865">342 572 8865</a></dd>
+          <dt>Telefono</dt><dd><a href="tel:+393425728865">342 572 8865</a> · <a href="tel:+393939777494">393 977 7494</a></dd>
           <dt>Email</dt><dd><a href="mailto:bebbellaria@gmail.com">bebbellaria@gmail.com</a></dd>
           <dt>Aeroporto</dt><dd>Cagliari Elmas, circa 2 ore in auto</dd>
         </dl>
